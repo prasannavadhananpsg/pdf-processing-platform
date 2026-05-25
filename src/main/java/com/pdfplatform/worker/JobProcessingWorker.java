@@ -13,11 +13,10 @@ import com.pdfplatform.job.repository.ProcessingJobRepository;
 import com.pdfplatform.job.service.JobService;
 import com.pdfplatform.notification.NotificationService;
 import com.pdfplatform.worker.pdf.PdfOperationExecutor;
-import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Component;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -28,7 +27,6 @@ import java.util.UUID;
 
 @Slf4j
 @Component
-@RequiredArgsConstructor
 public class JobProcessingWorker {
 
     private final ProcessingJobRepository jobRepository;
@@ -39,6 +37,25 @@ public class JobProcessingWorker {
     private final NotificationService notificationService;
     private final AppProperties appProperties;
     private final ObjectMapper objectMapper;
+
+    public JobProcessingWorker(
+            ProcessingJobRepository jobRepository,
+            @Lazy JobService jobService,
+            FileService fileService,
+            FileStorageService fileStorageService,
+            PdfOperationExecutor pdfOperationExecutor,
+            NotificationService notificationService,
+            AppProperties appProperties,
+            ObjectMapper objectMapper) {
+        this.jobRepository = jobRepository;
+        this.jobService = jobService;
+        this.fileService = fileService;
+        this.fileStorageService = fileStorageService;
+        this.pdfOperationExecutor = pdfOperationExecutor;
+        this.notificationService = notificationService;
+        this.appProperties = appProperties;
+        this.objectMapper = objectMapper;
+    }
 
     @Async("jobExecutor")
     public void processAsync(UUID jobId) {

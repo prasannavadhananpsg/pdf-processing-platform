@@ -3,7 +3,6 @@ package com.pdfplatform.worker.pdf;
 import com.pdfplatform.common.JobType;
 import com.pdfplatform.exception.ApiException;
 import org.apache.pdfbox.Loader;
-import org.apache.pdfbox.io.MemoryUsageSetting;
 import org.apache.pdfbox.multipdf.PDFMergerUtility;
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.pdmodel.PDPage;
@@ -39,7 +38,7 @@ public class PdfOperationExecutor {
         for (Path path : paths) {
             merger.addSource(path.toFile());
         }
-        merger.mergeDocuments(MemoryUsageSetting.setupMainMemoryOnly());
+        merger.mergeDocuments(null);
         return out.toByteArray();
     }
 
